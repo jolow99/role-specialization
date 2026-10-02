@@ -1,0 +1,5 @@
+lobbies:
+    - name: Standard Lobby
+      kind: shared
+      duration: 15m0s
+      strategy: fail

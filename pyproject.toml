@@ -1,0 +1,22 @@
+[project]
+name = "role-specialization"
+version = "1.0.0"
+description = "Data and analysis code for 'Role Specialization as a Boundedly Rational Process'"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "matplotlib>=3.9",
+]
+
+[project.optional-dependencies]
+# Only needed to regenerate the value matrices in environments/.
+environments = [
+    "jax>=0.4",
+    "memo-lang>=1.2.10",
+]
+
+[tool.uv]
+package = false

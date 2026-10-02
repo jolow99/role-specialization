@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+analysis/results/stage1/checkpoints/
+node_modules/
+experiment/client/.env
+experiment/.empirica/local/
