@@ -1,4 +1,4 @@
-"""SI Table S9: Bayesian models under the paper V(10) and time-aware V(10-2s) value functions, with
+"""SI Table S10: Bayesian models under the paper V(10) and time-aware V(10-2s) value functions, with
 mixed / unmixed beliefs, for updaters and three non-updater treatments.
 
 Run from the repository root:
@@ -60,7 +60,7 @@ def score(ob, mask, PM, EV, records, P):
 
 
 def write_tables(R):
-    """Table S9 (Bayesian-Walk-BR), and agg-LL of all six models per variant (md only)."""
+    """Table S10 (Bayesian-Walk-BR), and agg-LL of all six models per variant (md only)."""
     num = lambda x, d: f"{x:.{d}f}".replace("-", "$-$")
     md = ["| Group | Utility function | Belief | τ_v | ε_s | combo-r | marg-r | agg-LL | mean-LL |",
           "|---|---|---|--:|--:|--:|--:|--:|--:|"]

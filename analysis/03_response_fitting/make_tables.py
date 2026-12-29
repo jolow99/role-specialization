@@ -103,7 +103,7 @@ def write_params():
 
 
 def write_nonupd_as_upd():
-    """Table S10: non-updaters on the updaters' belief chain; best agg-LL per block in bold."""
+    """Table S9: non-updaters on the updaters' belief chain; best agg-LL per block in bold."""
     md, tex = [], []
     for name, title in (("updater-params", "Updaters' parameters, no refit"), ("refit", "Refit on non-updaters")):
         res = json.load(open(FIT_DIR / "nonupd-as-updaters" / f"{name}.json"))

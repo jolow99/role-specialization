@@ -53,15 +53,15 @@ Later stages read the fits saved by 01 and 03. Each stage writes to its own
 | Report accuracy by type | `01_inference/report_accuracy.py` | `inf-acc.json` |
 | Figs. 2, S5 | `01_inference/plot_calibration.py` | `calibration_updater.*`, `calibration_2x2.*` |
 | Figs. 3, S7 | `02_ranking/topk_analysis.py` | `R2_topk_curves.*`, `SI_topk_by_condition.*`, `summary.md` |
-| Fits behind Tables 2, S6-S8, S10 | `03_response_fitting/fit_models.py` | `<group>/*.json` |
-| Tables 2, S6, S7, S8, S10 | `03_response_fitting/make_tables.py` | `tables/` |
+| Fits behind Tables 2, S6-S9 | `03_response_fitting/fit_models.py` | `<group>/*.json` |
+| Tables 2, S6, S7, S8, S9 | `03_response_fitting/make_tables.py` | `tables/` |
 | Figs. 5, S6, best-model counts | `04_team_cases_and_indiv/indiv_fits.py` | `fig5.*`, `indiv_fits_appendix.*`, `indiv_fits_summary.json` |
 | Figs. 4, S1-S4 | `04_team_cases_and_indiv/team_cases.py` | `R3_team_case*`, `chosen_probs.md` |
 | Fig. 6 | `05_bot_rounds/bot_adaptation.py` | `adaptation_by_stage_updaters.*` |
 | Accuracy on bots' roles | `05_bot_rounds/bot_inference.py` | `bot_inference.json` |
 | Rounds reaching stage 5 | `05_bot_rounds/within_round.py` | `within_round.json` |
 | Time-aware V(t) tables | `06_si_robustness/value_by_turns.py` | `value_by_turns.npz` |
-| Table S9 | `06_si_robustness/time_sensitive.py` | `time_sensitive.*` |
+| Table S10 | `06_si_robustness/time_sensitive.py` | `time_sensitive.*` |
 | Table S4 | `06_si_robustness/objective_fits.py` | `objective_fits.*` |
 | Softmax flatness, Bayesian models vs Random Walk | `06_si_robustness/nonupdater_diagnostics.py` | `nonupdater_diagnostics.*` |
 
