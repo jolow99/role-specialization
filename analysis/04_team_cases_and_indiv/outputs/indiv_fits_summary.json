@@ -1,0 +1,82 @@
+{
+  "updaters": {
+    "n": 50,
+    "bayesian_best": 28,
+    "counts": {
+      "Bayesian-Walk-BR": 11,
+      "Top-5": 8,
+      "Bayesian-Threshold-PS": 7,
+      "Contradict Others": 6,
+      "Bayesian-BR": 5,
+      "Bayesian-Walk-PS": 4,
+      "Optimal": 3,
+      "Random Walk": 2,
+      "Random-to-Optimal": 2,
+      "Bayesian-PS": 1,
+      "Random": 1
+    },
+    "leading_post_gt_0.5": 32,
+    "dropped": []
+  },
+  "non_updaters": {
+    "n": 52,
+    "bayesian_best": 24,
+    "counts": {
+      "Prior Sampling": 12,
+      "Bayesian-Threshold-PS": 9,
+      "Bayesian-Walk-BR": 8,
+      "Top-5": 5,
+      "Random": 5,
+      "Bayesian-PS": 3,
+      "Random Walk": 2,
+      "Random-to-Optimal": 2,
+      "Bayesian-Walk-PS": 2,
+      "Bayesian-BR": 2,
+      "Contradict Others": 1,
+      "Optimal": 1
+    },
+    "leading_post_gt_0.5": 33,
+    "dropped": []
+  },
+  "non_updaters_all_models": {
+    "n": 52,
+    "bayesian_best": 23,
+    "counts": {
+      "Bayesian-Walk-PS": 9,
+      "Bayesian-Walk-BR": 9,
+      "Prior Sampling": 9,
+      "Random": 6,
+      "Random Walk": 5,
+      "Top-5": 5,
+      "Bayesian-Threshold-BR": 3,
+      "Random-to-Optimal": 2,
+      "Bayesian-BR": 2,
+      "Contradict Others": 1,
+      "Optimal": 1
+    },
+    "leading_post_gt_0.5": 35,
+    "dropped": [
+      "Bayesian-PS",
+      "Bayesian-Threshold-PS"
+    ]
+  },
+  "refit_on_nonupdaters": {
+    "n": 52,
+    "bayesian_best": 24,
+    "counts": {
+      "Prior Sampling": 13,
+      "Bayesian-Walk-BR": 9,
+      "Bayesian-Threshold-PS": 6,
+      "Top-5": 5,
+      "Random": 4,
+      "Bayesian-Walk-PS": 3,
+      "Random Walk": 2,
+      "Random-to-Optimal": 2,
+      "Bayesian-PS": 2,
+      "Bayesian-Threshold-BR": 2,
+      "Bayesian-BR": 2,
+      "Contradict Others": 1,
+      "Optimal": 1
+    }
+  }
+}

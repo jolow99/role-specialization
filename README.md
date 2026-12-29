@@ -21,13 +21,15 @@ data/
 experiment/       The Empirica web app participants played (client + server)
 environments/     Value iteration over the game MDP, used to compute the value matrices
 analysis/
-  shared/         Data loading, Bayesian inference engine, evaluation helpers
-  pipeline.py     Data filtering, posterior computation, metrics
-  models.py       The six Bayesian role-selection models
-  fit_inference.py   Stage 1: fit the inference engine to participants' role guesses
-  fit_models.py      Stage 2: fit each Bayesian model under three objectives
-  compare_models.py  Bayesian models + baselines, aggregate and per-participant fits
-  results/        Outputs of the three scripts above
+  run_all.py      Runs every stage below in order
+  shared/         Data loading and the Bayesian inference engine
+  lib/            Beliefs, response models, fitting and scoring
+  01_inference/             Inference fit, updater / non-updater split, report accuracy
+  02_ranking/               Value ranking of role combinations
+  03_response_fitting/      Bayesian models and baselines, per group
+  04_team_cases_and_indiv/  Team case studies and per-participant fits
+  05_bot_rounds/            Play with bot teammates
+  06_si_robustness/         Robustness checks
 scripts/
   anonymize_exports.py   How data/exports was produced from the raw exports
 ```
@@ -38,32 +40,39 @@ Requires Python ≥ 3.12 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
-uv run python analysis/fit_inference.py    # Stage 1
-uv run python analysis/fit_models.py       # Stage 2
-uv run python analysis/compare_models.py   # model comparison
+uv run python analysis/run_all.py          # every stage
+uv run python analysis/run_all.py 03 04    # or selected stages
 ```
 
-¹ The published Fig. 5 omits Mixture-PS (see the naming note below) and
-renormalizes each participant's posterior over the remaining 13 models.
-This does not change any participant's best-fitting model.
+Later stages read the fits saved by 01 and 03. Each stage writes to its own
+`outputs/` folder, and the outputs of a full run are already included.
 
-Run them in order (about one minute each); each step reads the previous step's output from
-`analysis/results/`. The outputs of a full run are already included.
-
-| Script | Output (in `analysis/results/`) | Paper |
+| Paper item | Script (in `analysis/`) | Output (in the stage's `outputs/`) |
 |---|---|---|
-| `fit_inference.py` | `stage1/best_inference_params.json` | Methods, "Inference fitting" ($\tau_p$, $\varepsilon$, $\beta$) |
-| `fit_models.py` | `stage2/comparison_table.md`, `stage2/results.json` | *SI Appendix*, Table S3 (all models × all fitting objectives) |
-| `compare_models.py` | `model_comparison/aggregate_table.md` | Table 2 (aggregate model comparison) |
-| `compare_models.py` | `model_comparison/results.json` (`individual`), `model_comparison/figures/individual_fitting.png` | Fig. 5 (per-participant model fits)¹ |
+| Inference parameters, updater split, Table S5 | `01_inference/fit_inference.py` | `params.json`, `participant_types.csv`, `table_s5.*` |
+| Report accuracy by type | `01_inference/report_accuracy.py` | `inf-acc.json` |
+| Figs. 2, S5 | `01_inference/plot_calibration.py` | `calibration_updater.*`, `calibration_2x2.*` |
+| Figs. 3, S7 | `02_ranking/topk_analysis.py` | `R2_topk_curves.*`, `SI_topk_by_condition.*`, `summary.md` |
+| Fits behind Tables 2, S6-S8, S10 | `03_response_fitting/fit_models.py` | `<group>/*.json` |
+| Tables 2, S6, S7, S8, S10 | `03_response_fitting/make_tables.py` | `tables/` |
+| Figs. 5, S6, best-model counts | `04_team_cases_and_indiv/indiv_fits.py` | `fig5.*`, `indiv_fits_appendix.*`, `indiv_fits_summary.json` |
+| Figs. 4, S1-S4 | `04_team_cases_and_indiv/team_cases.py` | `R3_team_case*`, `chosen_probs.md` |
+| Fig. 6 | `05_bot_rounds/bot_adaptation.py` | `adaptation_by_stage_updaters.*` |
+| Accuracy on bots' roles | `05_bot_rounds/bot_inference.py` | `bot_inference.json` |
+| Rounds reaching stage 5 | `05_bot_rounds/within_round.py` | `within_round.json` |
+| Time-aware V(t) tables | `06_si_robustness/value_by_turns.py` | `value_by_turns.npz` |
+| Table S9 | `06_si_robustness/time_sensitive.py` | `time_sensitive.*` |
+| Table S4 | `06_si_robustness/objective_fits.py` | `objective_fits.*` |
+| Softmax flatness, Bayesian models vs Random Walk | `06_si_robustness/nonupdater_diagnostics.py` | `nonupdater_diagnostics.*` |
 
-Naming note: the code uses older model names. Code → paper:
-`Bayesian-Belief` → Bayesian-PS, `Bayesian Walk-PS` → Bayesian-Walk-PS,
-`Bayesian Thresh-PS` → Bayesian-Threshold-PS, `Bayesian-Value` →
-Bayesian-BR, `Bayesian Walk` → Bayesian-Walk-BR, `Bayesian Threshold` →
-Bayesian-Threshold-BR. `Mixture-PS` is an additional model that is not
-reported in the paper (its fitted weight collapses it onto
-Bayesian-Walk-PS).
+Not covered: Fig. 1 and Tables S1-S3, which describe the game and its environments.
+
+Dates mentioned in script docstrings refer to folders in the authors' working
+repository and are not needed to run anything here.
+
+The value matrices in `data/environments/` are conditional on the boss's attack
+intent. Players choose roles without seeing it, so the analysis averages over
+intent with the displayed attack probability (`analysis/lib/values.py`).
 
 ## Data
 
@@ -123,7 +132,10 @@ participants gave informed consent.
 ## License
 
 Code is released under the MIT License (`LICENSE`). Data in `data/` are
-released under CC BY 4.0 (`data/LICENSE`).
+released under CC BY 4.0 (`data/LICENSE`). The icons in
+`analysis/04_team_cases_and_indiv/assets/` are from
+[Twemoji](https://github.com/jdecked/twemoji), © Twitter, Inc. and other
+contributors, licensed CC BY 4.0.
 
 ## Citation
 

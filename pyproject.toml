@@ -1,14 +1,15 @@
 [project]
 name = "role-specialization"
-version = "1.0.0"
+version = "2.0.0"
 description = "Data and analysis code for 'Role Specialization as a Boundedly Rational Process'"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "numpy>=2.0",
-    "pandas>=2.2",
-    "scipy>=1.13",
-    "matplotlib>=3.9",
+    "numpy==2.4.2",
+    "pandas==3.0.0",
+    "scipy==1.17.1",
+    "matplotlib==3.10.8",
+    "svgpath2mpl==1.0.0",
 ]
 
 [project.optional-dependencies]

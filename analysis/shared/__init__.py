@@ -2,8 +2,9 @@
 
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-DATA_ROOT = REPO_ROOT / "data"
+ANALYSIS_ROOT = Path(__file__).resolve().parent.parent
+DATA_ROOT = ANALYSIS_ROOT.parent / "data"
 EXPORTS_DIR = DATA_ROOT / "exports"
+ENVS_DIR = DATA_ROOT / "envs"
 HUMAN_ENVS_DIR = DATA_ROOT / "environments"
-RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
+BIG_PILOT_VM_DIR = DATA_ROOT / "human-envs-big-pilot-matrices"
